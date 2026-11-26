@@ -4,9 +4,9 @@ import { event, purposes, stats, clubs, registerForm } from "../data/event";
 const logoBase = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}logos/`;
 const R = 64; // 노드 반지름 (로고가 잘 보이도록 기존 58에서 키움)
 const nodes = [
-  { id: "skkai", cx: 150, cy: 140 },
-  { id: "brain", cx: 370, cy: 120 },
-  { id: "dscover", cx: 270, cy: 330 },
+  { id: "skkai", cx: 140, cy: 150 },
+  { id: "brain", cx: 385, cy: 108 },
+  { id: "dscover", cx: 262, cy: 334 },
 ].map((n) => ({ ...n, club: clubs.find((c) => c.id === n.id) }));
 ---
 
@@ -48,30 +48,35 @@ const nodes = [
       </defs>
       <ellipse cx="300" cy="200" rx="230" ry="190" fill="url(#g-cloud)" />
 
-      <!-- 연결선 -->
+      <!-- 연결선: 가지의 길이·끝점 크기를 일부러 다르게 두고, 두 단계로 뻗는 가지를 섞었다 -->
       <g fill="none" stroke="#0a0d12" stroke-width="2">
-        <path d="M150 140 L370 120" />
-        <path d="M150 140 L270 330" />
-        <path d="M370 120 L270 330" />
-        <path d="M370 120 L470 60" stroke-opacity=".5" />
-        <path d="M270 330 L410 395" stroke-opacity=".5" />
-        <path d="M150 140 L55 95" stroke-opacity=".5" />
-        <path d="M150 140 L70 260" stroke-opacity=".5" />
-        <path d="M370 120 L460 230" stroke-opacity=".5" />
-        <path d="M270 330 L140 400" stroke-opacity=".5" />
+        <path class="draw" pathLength="1" d="M140 150 L385 108" />
+        <path class="draw" pathLength="1" d="M140 150 L262 334" />
+        <path class="draw" pathLength="1" d="M385 108 L262 334" />
+      </g>
+      <g fill="none" stroke="#0a0d12" stroke-width="1.6" stroke-opacity=".5">
+        <path class="draw draw-branch" pathLength="1" d="M140 150 L26 52" />
+        <path class="draw draw-branch" pathLength="1" d="M140 150 L48 222" />
+        <path class="draw draw-branch" pathLength="1" d="M385 108 L488 36" />
+        <path class="draw draw-branch" pathLength="1" d="M385 108 L496 262" />
+        <path class="draw draw-branch" pathLength="1" d="M262 334 L420 386" />
+        <path class="draw draw-branch" pathLength="1" d="M262 334 L200 424" />
+        <path class="draw draw-twig" pathLength="1" d="M48 222 L68 318" />
+        <path class="draw draw-twig" pathLength="1" d="M420 386 L492 340" />
       </g>
       <!-- 융합 영역 -->
-      <path d="M150 140 L370 120 L270 330 Z" fill="url(#g-stripe)" fill-opacity=".35" />
-      <g stroke="#0a0d12" stroke-width="2" fill="#fff">
-        <circle cx="470" cy="60" r="7" /><circle cx="410" cy="395" r="7" /><circle cx="55" cy="95" r="7" />
-        <circle cx="70" cy="260" r="7" /><circle cx="460" cy="230" r="7" /><circle cx="140" cy="400" r="7" />
+      <path class="appear" d="M140 150 L385 108 L262 334 Z" fill="url(#g-stripe)" fill-opacity=".35" />
+      <g class="appear" stroke="#0a0d12" stroke-width="1.6" fill="#fff">
+        <circle cx="26" cy="52" r="4.5" /><circle cx="48" cy="222" r="9" /><circle cx="68" cy="318" r="3.5" />
+        <circle cx="488" cy="36" r="11" fill="url(#g-node)" /><circle cx="496" cy="262" r="5" />
+        <circle cx="420" cy="386" r="7.5" /><circle cx="492" cy="340" r="3.5" /><circle cx="200" cy="424" r="5.5" />
       </g>
-      <g fill="#0a0d12"><circle cx="263" cy="196" r="9" /></g>
+      <g class="appear" fill="#0a0d12"><circle cx="262" cy="197" r="9" /></g>
 
       <!-- 세 학회 노드 -->
       <g font-family="Pretendard Variable, Pretendard, sans-serif" font-weight="800" text-anchor="middle">
-        {nodes.map((n) => (
-          <g>
+        {nodes.map((n, i) => (
+          <g class="node" style={`animation-delay: ${0.1 + i * 0.25}s`}>
             <clipPath id={`clip-${n.id}`}><circle cx={n.cx} cy={n.cy} r={R} /></clipPath>
             <circle cx={n.cx} cy={n.cy} r={R} fill="#fff" />
             {n.club?.logo ? (
@@ -116,6 +121,28 @@ const nodes = [
     </dl>
   </section>
 </div>
+
+<style>
+  /* 접속할 때 한 번만: 세 학회가 하나씩 나타나고(SKKAI → brAIn → DScover), 선이 이어진 뒤
+     바깥 가지와 융합 영역이 나타난다. "동작 줄이기" 설정에서는 처음부터 완성된 그림으로 보인다. */
+  @media (prefers-reduced-motion: no-preference) {
+    .node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+    }
+    .draw {
+      stroke-dasharray: 1;
+      animation: draw 0.6s 0.9s ease-in-out both;
+    }
+    .draw-branch { animation-delay: 1.4s; animation-duration: 0.4s; }
+    .draw-twig { animation-delay: 1.7s; animation-duration: 0.3s; }
+    .appear { animation: appear 0.4s 1.6s ease-out both; }
+  }
+  @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+</style>
 
 <script>
   const el = document.getElementById("dday");
