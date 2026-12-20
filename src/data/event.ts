@@ -10,8 +10,8 @@ export const event = {
   date: "2027. 1. 9. (토)",
   dateISO: "2027-01-09T11:30:00+09:00",
   time: "11:30 – 18:30",
-  venue: "성균관대학교 교내 행사 공간",
-  venueNote: "장소 추후 확정",
+  venue: "성균관대학교 화학관",
+  venueNote: "발표 330102호 · 포스터 화학관 로비",
   // 신청 링크가 생기면 URL을 넣으세요. 비어 있으면 버튼이 "오픈 예정"으로 표시됩니다.
   registerUrl: "https://docs.google.com/forms/d/e/1FAIpQLScoaHtgIsFvj11JPM0bBA5bQxIPmUDmy3v0KME2skct1AIWeA/viewform",
   contactEmail: "",
@@ -69,16 +69,16 @@ export interface ProgramItem {
 export const program: ProgramItem[] = [
   { start: "11:30", end: "12:00", title: "참가 등록 및 부스 준비", who: "전체 참가 단체", note: "포스터·전시물 최종 점검", kind: "break" },
   { start: "12:00", end: "12:10", title: "행사 오프닝", who: "주요 인사 / 운영진", note: "개회 인사 및 운영 안내", kind: "stage" },
-  { start: "12:10", end: "12:40", title: "키노트", who: "외부 연사", note: "학술 활동 및 융합 연구 방향", kind: "stage" },
+  { start: "12:10", end: "12:40", title: "키노트", who: "이지형 글로벌융합학부 학부장", note: "학술 활동 및 융합 연구 방향", kind: "stage" },
   { start: "12:40", end: "12:55", title: "단체별 소개", who: "3개 참여 단체", note: "키노트와 연계하여 진행", kind: "stage" },
-  { start: "12:55", end: "14:15", title: "우수 발표회 (Oral) 1", who: "우수 성과 3팀", note: "팀당 20분 발표·질의응답", kind: "oral" },
+  { start: "12:55", end: "14:15", title: "우수 발표회 (Oral) 1", who: "우수 성과 3팀", note: "330102호 · 팀당 20분 발표·질의응답", kind: "oral" },
   { start: "14:15", end: "14:30", title: "휴식 및 자유 관람", who: "전체", note: "부스 이동 및 자유 질의응답", kind: "break" },
-  { start: "14:30", end: "14:45", title: "소규모 발표회 (Poster) 1", who: "전체 부스", note: "포스터 발표 1회차", kind: "poster" },
-  { start: "14:45", end: "16:05", title: "우수 발표회 (Oral) 2", who: "우수 성과 3팀", note: "팀당 20분 발표·질의응답", kind: "oral" },
-  { start: "16:05", end: "16:30", title: "소규모 발표회 (Poster) 2 및 인기상 투표", who: "전체 부스", note: "포스터 발표 2회차", kind: "poster" },
-  { start: "16:30", end: "17:50", title: "우수 발표회 (Oral) 3", who: "우수 성과 3팀", note: "팀당 20분 발표·질의응답", kind: "oral" },
-  { start: "17:50", end: "18:00", title: "시상 및 전체 랩업", who: "운영진", note: "우수 성과 공유·후속 협업 안내", kind: "stage" },
-  { start: "18:00", end: "18:30", title: "네트워킹 및 식사", who: "전체 참가자", note: "단체 간 교류 및 협업 논의", kind: "network" },
+  { start: "14:30", end: "14:45", title: "소규모 발표회 (Poster) 1", who: "전체 부스", note: "화학관 로비 · 포스터 발표 1회차", kind: "poster" },
+  { start: "14:45", end: "16:05", title: "우수 발표회 (Oral) 2", who: "우수 성과 3팀", note: "330102호 · 팀당 20분 발표·질의응답", kind: "oral" },
+  { start: "16:05", end: "16:30", title: "소규모 발표회 (Poster) 2 및 인기상 투표", who: "전체 부스", note: "화학관 로비 · 포스터 발표 2회차", kind: "poster" },
+  { start: "16:30", end: "17:50", title: "우수 발표회 (Oral) 3", who: "우수 성과 3팀", note: "330102호 · 팀당 20분 발표·질의응답", kind: "oral" },
+  { start: "17:50", end: "18:00", title: "시상 및 전체 랩업", who: "운영진", note: "기업상(렛서) 포함 · 후속 협업 안내", kind: "stage" },
+  { start: "18:00", end: "18:30", title: "네트워킹 및 식사", who: "전체 참가자", note: "장소 추후 안내 · 단체 간 교류 및 협업 논의", kind: "network" },
 ];
 
 // 메인 무대와 병행되는 상시 운영 트랙
@@ -112,7 +112,7 @@ export const formats = [
     tag: "Keynote",
     title: "키노트",
     points: [
-      "외부 연사가 학부 연구와 산업·학술 현장의 연결 방향 제시",
+      "이지형 글로벌융합학부 학부장이 학부 연구와 산업·학술 현장의 연결 방향 제시",
       "연구 문화, 진로, 융합 협업 관점의 메시지",
       "키노트에 이어 3개 단체 소개 진행",
     ],
@@ -241,7 +241,7 @@ export const faqs = [
   },
   {
     q: "행사 장소는 어디인가요?",
-    a: "성균관대학교 교내 대규모 행사 공간에서 열리며, 정확한 장소는 추후 확정 후 공지합니다.",
+    a: "성균관대학교 화학관에서 열립니다. 우수 발표회(Oral)는 330102호, 포스터 부스는 화학관 로비입니다. 네트워킹 장소는 확정되는 대로 안내합니다.",
   },
   {
     q: "중간에 입장하거나 퇴장해도 되나요?",
