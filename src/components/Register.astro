@@ -96,7 +96,7 @@ const label = "block text-sm font-bold";
 
         <div class="py-5">
           <label for="reg-email" class={label}>이메일</label>
-          <input id="reg-email" name="email" type="email" required maxlength="100" autocomplete="email" placeholder="행사 안내를 받을 주소" class={field} />
+          <input id="reg-email" name="email" type="email" required maxlength="100" autocomplete="email" placeholder="학교 이메일 (@skku.edu, @g.skku.edu)" pattern="[^@\s]+@(g\.)?skku\.edu" title="성균관대학교 이메일(@skku.edu 또는 @g.skku.edu)만 신청할 수 있습니다." class={field} />
         </div>
 
         <div class="py-5">
